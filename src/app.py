@@ -1,11 +1,12 @@
 from http import HTTPStatus
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse
 
-app = FastAPI()
+from src.schemas import Message
+
+app = FastAPI(title='Fast Zero', version='0.1.0', description='Projeto FastAPI para estudo')
 
 
-@app.get('/', status_code=HTTPStatus.OK, response_class=JSONResponse)
+@app.get('/', status_code=HTTPStatus.OK, response_model=Message)
 def read_root():
-    return {"message": "Olá Mundo!"} 
+    return {'message': 'Olá Mundo!'}
