@@ -1,4 +1,9 @@
 from pydantic import BaseModel
 
+
 class Message(BaseModel):
-    message: str 
+    message: str
+
+
+class HTMLMessage(BaseModel):
+    html: str
