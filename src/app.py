@@ -3,9 +3,11 @@ from http import HTTPStatus
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
-from src.schemas import Message
+from src.schemas import Message, UserPublicSchema, UserSchema, UserSchemaInDB
 
 app = FastAPI(title='Fast Zero', version='0.1.0', description='Projeto FastAPI para estudo')
+
+database = []  # Simulando um banco de dados em memória
 
 
 @app.get('/', status_code=HTTPStatus.OK, response_model=Message)
@@ -24,3 +26,13 @@ def read_html():
             <h1> Olá Mundo </h1>
         </body>
         </html>"""
+
+
+@app.post('/users/', status_code=HTTPStatus.CREATED,
+          response_model=UserPublicSchema)
+def create_user(user: UserSchema):
+    user_with_id = UserSchemaInDB(id=len(database) + 1, **user.model_dump())
+
+    database.append(user_with_id)
+
+    return user_with_id
