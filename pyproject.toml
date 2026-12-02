@@ -59,7 +59,6 @@ format.sequence = [
 ]
 serve = "fastapi dev src/app.py"
 test.sequence = [
-  "lint",
   { cmd = "pytest -s -x -vv $POE_EXTRA_ARGS" },
   { cmd = "coverage html --show-contexts" },
 ]

@@ -23,3 +23,7 @@ class UserPublicSchema(BaseModel):
 
 class UserSchemaInDB(UserSchema):
     id: int
+
+
+class UsersListSchema(BaseModel):
+    users: list[UserPublicSchema]
