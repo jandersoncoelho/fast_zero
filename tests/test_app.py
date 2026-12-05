@@ -71,18 +71,7 @@ def test_update_user(client: TestClient):
 
 
 def test_delete_user(client: TestClient):
-    response = client.put(
-        '/users/1',
-        json={
-            'name': 'Jane Doe',
-            'email': 'jane.doe@example.com',
-            'password': 'secret',
-        },
-    )
+    response = client.delete('/users/1')
 
     assert response.status_code == HTTPStatus.OK
-    assert response.json() == {
-        'id': 1,
-        'name': 'Jane Doe',
-        'email': 'jane.doe@example.com',
-    }
+    assert response.json() == {'message': 'User deleted'}

@@ -70,10 +70,7 @@ def update_user(user_id: int, user: UserSchema):
     return user_with_id
 
 
-@app.delete(
-    '/users/{user_id}',
-    status_code=HTTPStatus.NO_CONTENT,
-)
+@app.delete('/users/{user_id}', response_model=Message)
 def delete_user(user_id: int):
     if user_id < 1 or user_id > len(database):
         raise HTTPException(
@@ -81,4 +78,4 @@ def delete_user(user_id: int):
             detail=f'Usuário com id {user_id} não encontrado',
         )
     database.pop(user_id - 1)
-    return None
+    return {'message': 'User deleted'}
